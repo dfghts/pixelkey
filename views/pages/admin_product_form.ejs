@@ -1,0 +1,147 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<%- include('../partials/toast') %>
+
+<main class="main">
+  <section class="wrap section">
+    <div class="page-head">
+      <div>
+        <h1 class="h1"><%= mode === 'create' ? 'Новый товар' : 'Редактирование' %></h1>
+        <div class="muted">Заполни карточку игры и она появится у пользователей</div>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-ghost" href="/admin/products">Назад</a>
+        <% if (p) { %>
+          <a class="btn btn-glow" href="/product/<%= p.slug %>" target="_blank">Открыть карточку</a>
+        <% } %>
+      </div>
+    </div>
+
+    <form class="admin-form" method="post" enctype="multipart/form-data" action="<%= mode === 'create' ? '/admin/products/new' : ('/admin/products/' + p.id + '/edit') %>">
+      <div class="admin-grid">
+        <div class="panel">
+          <div class="panel-title">Основное</div>
+
+          <div class="field">
+            <label>Название</label>
+            <input name="title" required value="<%= p ? p.title : '' %>">
+          </div>
+
+          <div class="field">
+            <label>Жанры (через запятую)</label>
+            <input name="genres" required value="<%= p ? p.genres : '' %>" placeholder="Экшен, RPG, Гонки">
+          </div>
+
+          <div class="field">
+            <label>Язык</label>
+            <input name="language" value="<%= p ? p.language : 'RU' %>">
+          </div>
+
+          <div class="field">
+            <label>Разработчик</label>
+            <input name="developer" value="<%= p ? (p.developer || '') : '' %>">
+          </div>
+
+          <div class="field">
+            <label>Дата релиза</label>
+            <input name="release_date" value="<%= p ? (p.release_date || '') : '' %>" placeholder="2024">
+          </div>
+
+          <div class="field">
+            <label>Оценка (0-5)</label>
+            <input name="rating" type="number" step="0.1" min="0" max="5" value="<%= p ? (p.rating || 0) : 0 %>">
+          </div>
+
+          <div class="grid2">
+            <div class="field">
+              <label>Цена ключ</label>
+              <input name="price_key" type="number" min="0" value="<%= p ? p.price_key : 0 %>">
+            </div>
+            <div class="field">
+              <label>Цена gift</label>
+              <input name="price_gift" type="number" min="0" value="<%= p ? p.price_gift : 0 %>">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Популярность</label>
+            <input name="popularity" type="number" min="0" value="<%= p ? p.popularity : 0 %>">
+          </div>
+
+          <div class="field">
+            <label>Описание</label>
+            <textarea name="description" rows="7" required><%= p ? p.description : '' %></textarea>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Медиа</div>
+
+          <% if (p && p.cover_path) { %>
+            <div class="preview">
+              <img src="<%= p.cover_path %>" alt="">
+              <div class="muted small">Текущая обложка</div>
+            </div>
+          <% } %>
+
+          <div class="field">
+            <label>Обложка (файл)</label>
+            <input name="cover" type="file" accept="image/*">
+          </div>
+
+          <div class="field">
+            <label>Обложка (ссылка)</label>
+            <input name="cover_url" value="<%= p && p.cover_path && p.cover_path.slice(0,4) === 'http' ? p.cover_path : '' %>" placeholder="example.com/image.jpg">
+          </div>
+
+          <% if (p && gallery.length) { %>
+            <div class="gallery-preview">
+              <% gallery.forEach(src => { %>
+                <img src="<%= src %>" alt="">
+              <% }) %>
+            </div>
+            <div class="muted small mt8">Текущая галерея</div>
+          <% } %>
+
+          <div class="field">
+            <label>Галерея (до 6 файлов)</label>
+            <input name="gallery" type="file" accept="image/*" multiple>
+          </div>
+
+          <div class="field">
+            <label>Галерея (ссылки, каждая с новой строки)</label>
+            <textarea name="gallery_urls" rows="6" placeholder="example.com/image.jpg"><%= p ? (gallery.filter(src => src && src.slice(0,4) === 'http').join(String.fromCharCode(10))) : '' %></textarea>
+          </div>
+
+          <% if (mode === 'edit') { %>
+            <label class="check">
+              <input type="checkbox" name="replace_gallery" value="1">
+              <span>Заменить галерею полностью</span>
+            </label>
+          <% } %>
+
+          <div class="sep"></div>
+
+          <div class="panel-title">Системные требования</div>
+
+          <div class="field">
+            <label>Минимальные</label>
+            <textarea name="sys_min" rows="6"><%= p ? (p.sys_min || '') : '' %></textarea>
+          </div>
+
+          <div class="field">
+            <label>Рекомендуемые</label>
+            <textarea name="sys_rec" rows="6"><%= p ? (p.sys_rec || '') : '' %></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-actions">
+        <button class="btn btn-primary btn-xl" type="submit"><%= mode === 'create' ? 'Создать товар' : 'Сохранить изменения' %></button>
+        <a class="btn btn-ghost" href="/admin/products">Отмена</a>
+      </div>
+    </form>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

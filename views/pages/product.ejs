@@ -1,0 +1,122 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<%- include('../partials/toast') %>
+
+<main class="main">
+  <section class="wrap section">
+    <div class="product-top">
+      <div class="product-media">
+        <div class="product-cover" data-lb-open>
+          <img src="<%= p.cover_path || '/assets/placeholder.jpg' %>" alt="<%= p.title %>">
+          <div class="product-cover-glow"></div>
+        </div>
+
+        <div class="product-gallery" data-gallery>
+          <% const imgs = [p.cover_path || '/assets/placeholder.jpg'].concat(gallery || []).slice(0, 8); %>
+          <% imgs.forEach((src, idx) => { %>
+            <button class="thumb <%= idx === 0 ? 'active' : '' %>" type="button" data-thumb data-src="<%= src %>" data-idx="<%= idx %>">
+              <img src="<%= src %>" alt="">
+            </button>
+          <% }) %>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <div class="kicker">Steam</div>
+        <h1 class="h1"><%= p.title %></h1>
+
+        <div class="meta-row">
+          <span class="chip">Жанры: <%= p.genres %></span>
+          <span class="chip">Язык: <%= p.language %></span>
+          <span class="chip">Оценка: <%= (p.rating || 0).toFixed(1) %></span>
+        </div>
+
+        <div class="meta-row">
+          <span class="chip chip-ghost">Разработчик: <%= p.developer || '—' %></span>
+          <span class="chip chip-ghost">Релиз: <%= p.release_date || '—' %></span>
+        </div>
+
+        <div class="buybox">
+          <div class="buybox-head">
+            <div class="buybox-title">Купить сейчас</div>
+            <div class="muted small">Выбери тип покупки в одной карточке</div>
+          </div>
+
+          <div class="buybox-grid">
+            <div class="buyopt">
+              <div class="buyopt-top">
+                <div class="buyopt-name">Ключ</div>
+                <div class="buyopt-price"><%= toRub(p.price_key) %></div>
+              </div>
+              <form action="/cart/add" method="post">
+                <input type="hidden" name="product_id" value="<%= p.id %>">
+                <input type="hidden" name="type" value="key">
+                <button class="btn btn-ghost btn-block" type="submit">Купить ключ</button>
+              </form>
+            </div>
+
+            <div class="buyopt buyopt-hot">
+              <div class="buyopt-top">
+                <div class="buyopt-name">Gift</div>
+                <div class="buyopt-price"><%= toRub(p.price_gift) %></div>
+              </div>
+              <form action="/cart/add" method="post">
+                <input type="hidden" name="product_id" value="<%= p.id %>">
+                <input type="hidden" name="type" value="gift">
+                <button class="btn btn-primary btn-block" type="submit">Купить Gift</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="muted small mt12">После оплаты заказ появится в личном кабинете</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-bottom">
+      <div class="panel">
+        <div class="panel-title">Описание</div>
+        <div class="text">
+          <%- String(p.description || '').split(String.fromCharCode(13)).join('').split(String.fromCharCode(10)).join('<br>') %>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Системные требования</div>
+        <div class="req-grid">
+          <div class="req">
+            <div class="req-title">Минимальные</div>
+            <div class="text"><%- String(p.sys_min || '—').split(String.fromCharCode(13)).join('').split(String.fromCharCode(10)).join('<br>') %></div>
+          </div>
+          <div class="req">
+            <div class="req-title">Рекомендуемые</div>
+            <div class="text"><%- String(p.sys_rec || '—').split(String.fromCharCode(13)).join('').split(String.fromCharCode(10)).join('<br>') %></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt28">
+      <div class="section-head">
+        <h2 class="h2">Другие игры</h2>
+        <a class="btn btn-ghost" href="/catalog">Смотреть каталог</a>
+      </div>
+      <div class="grid grid-4">
+        <% more.forEach(m => { %>
+          <div class="card card-mini">
+            <a class="card-cover" href="/product/<%= m.slug %>">
+              <img src="<%= m.cover_path || '/assets/placeholder.jpg' %>" alt="<%= m.title %>">
+              <div class="card-shade"></div>
+            </a>
+            <div class="card-body">
+              <a class="card-title" href="/product/<%= m.slug %>"><%= m.title %></a>
+              <div class="muted small">от <%= toRub(m.price_key) %></div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

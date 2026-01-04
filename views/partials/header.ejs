@@ -1,0 +1,59 @@
+<header class="header">
+  <div class="wrap header-row">
+    <a class="brand" href="/">
+      <span class="brand-mark">
+      </span>
+      <span class="brand-text">PixelKey</span>
+    </a>
+
+    <nav class="nav">
+      <a class="nav-link <%= path === '/catalog' ? 'active' : '' %>" href="/catalog">Каталог</a>
+      <a class="nav-link <%= path === '/topup' ? 'active' : '' %>" href="/topup">Пополнить Steam</a>
+      <a class="nav-link <%= path === '/support' ? 'active' : '' %>" href="/support">Поддержка</a>
+      <% if (user && user.is_admin) { %>
+        <a class="nav-link <%= path === '/admin' ? 'active' : '' %>" href="/admin">Админка</a>
+      <% } %>
+      <% if (user && (user.is_admin || user.is_support)) { %>
+        <a class="nav-link <%= path === '/admin/chat' ? 'active' : '' %>" href="/admin/chat"><%= user.is_admin ? 'Чат' : 'Техподдержка' %></a>
+      <% } %>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn btn-ghost mobnav-btn" type="button" data-mobnav-btn aria-label="Меню">☰</button>
+      <a class="icon-pill" href="/cart" aria-label="Корзина">
+        <span class="icon">🛒</span>
+        <span>Корзина</span>
+        <span class="pill-count"><%= cartCount %></span>
+      </a>
+
+      <% if (user) { %>
+        <a class="btn btn-ghost" href="/account">ЛК</a>
+        <form action="/logout" method="post" class="inline">
+          <button class="btn btn-ghost" type="submit">Выйти</button>
+        </form>
+      <% } else { %>
+        <a class="btn btn-ghost" href="/login">Войти</a>
+        <a class="btn btn-primary" href="/register">Регистрация</a>
+      <% } %>
+    </div>
+  </div>
+  <div class="mobnav" data-mobnav hidden>
+    <div class="mobnav-inner">
+      <div class="mobnav-head">
+        <div class="mobnav-title">Меню</div>
+        <button class="mobnav-x" type="button" data-mobnav-close aria-label="Закрыть">×</button>
+      </div>
+      <div class="mobnav-links">
+        <a class="mobnav-link" href="/catalog">Каталог</a>
+        <a class="mobnav-link" href="/topup">Пополнить Steam</a>
+        <a class="mobnav-link" href="/support">Поддержка</a>
+        <% if (user && user.is_admin) { %>
+          <a class="mobnav-link" href="/admin">Админка</a>
+        <% } %>
+        <% if (user && (user.is_admin || user.is_support)) { %>
+          <a class="mobnav-link" href="/admin/chat"><%= user.is_admin ? 'Чат' : 'Техподдержка' %></a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</header>

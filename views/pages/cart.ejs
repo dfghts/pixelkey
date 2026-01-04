@@ -1,0 +1,86 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<%- include('../partials/toast') %>
+
+<main class="main">
+  <section class="wrap section">
+    <div class="page-head">
+      <div>
+        <h1 class="h1">Корзина</h1>
+        <div class="muted">Проверь позиции и переходи к оплате</div>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-ghost" href="/catalog">Вернуться в каталог</a>
+      </div>
+    </div>
+
+    <% if (!details.items.length) { %>
+      <div class="empty mt16">
+        <div class="empty-title">Корзина пустая</div>
+        <div class="muted">Добавь игры из каталога</div>
+        <div class="mt16">
+          <a class="btn btn-primary" href="/catalog">Открыть каталог</a>
+        </div>
+      </div>
+    <% } else { %>
+
+    <form action="/cart/update" method="post" class="cart">
+      <div class="cart-list">
+        <% details.items.forEach((it, idx) => { %>
+          <div class="cart-item">
+            <a class="cart-cover" href="/product/<%= it.slug %>">
+              <img src="<%= it.cover_path || '/assets/placeholder.jpg' %>" alt="">
+            </a>
+            <div class="cart-main">
+              <a class="cart-title" href="/product/<%= it.slug %>"><%= it.title %></a>
+              <div class="muted small">Тип: <%= it.type === 'gift' ? 'Gift' : 'Ключ' %></div>
+
+              <div class="cart-controls">
+                <input type="hidden" name="items[<%= idx %>][id]" value="<%= it.id %>">
+
+                <div class="field">
+                  <label>Тип</label>
+                  <select name="items[<%= idx %>][type]">
+                    <option value="key" <%= it.type === 'key' ? 'selected' : '' %>>Ключ</option>
+                    <option value="gift" <%= it.type === 'gift' ? 'selected' : '' %>>Gift</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label>Кол-во</label>
+                  <input name="items[<%= idx %>][qty]" type="number" min="0" max="99" value="<%= it.qty %>">
+                </div>
+
+                <div class="cart-line">
+                  <div class="muted small">Цена</div>
+                  <div class="price"><%= toRub(it.line) %></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+
+      <div class="cart-side">
+        <div class="panel">
+          <div class="panel-title">Итого</div>
+          <div class="total-row">
+            <div class="muted">Сумма</div>
+            <div class="total"><%= toRub(details.total) %></div>
+          </div>
+          <button class="btn btn-ghost btn-block mt12" type="submit">Обновить корзину</button>
+          <a class="btn btn-primary btn-block mt10" href="/checkout">Перейти к оплате</a>
+        </div>
+
+        <div class="panel mt12">
+          <div class="panel-title">Подсказка</div>
+          <div class="muted small">Чтобы удалить позицию, поставь количество 0 и обнови корзину</div>
+        </div>
+      </div>
+    </form>
+
+    <% } %>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

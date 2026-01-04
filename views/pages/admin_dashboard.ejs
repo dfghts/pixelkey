@@ -1,0 +1,62 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<%- include('../partials/toast') %>
+
+<main class="main">
+  <section class="wrap section">
+    <div class="page-head">
+      <div>
+        <h1 class="h1">Админ панель</h1>
+        <div class="muted">Управление товарами и контроль заказов</div>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-primary" href="/admin/products">Товары</a>
+        <a class="btn btn-ghost" href="/admin/users">Пользователи</a>
+        <a class="btn btn-ghost" href="/">На главную</a>
+      </div>
+    </div>
+
+    <div class="grid grid-4 mt16">
+      <div class="panel stat-panel">
+        <div class="muted small">Товары</div>
+        <div class="stat-num"><%= stats.products %></div>
+      </div>
+      <div class="panel stat-panel">
+        <div class="muted small">Пользователи</div>
+        <div class="stat-num"><%= stats.users %></div>
+      </div>
+      <div class="panel stat-panel">
+        <div class="muted small">Заказы</div>
+        <div class="stat-num"><%= stats.orders %></div>
+      </div>
+      <div class="panel stat-panel">
+        <div class="muted small">Выручка (paid)</div>
+        <div class="stat-num"><%= toRub(stats.revenue) %></div>
+      </div>
+    </div>
+
+    <div class="panel mt16">
+      <div class="panel-title">Последние заказы</div>
+      <div class="table">
+        <div class="t-head">
+          <div>№</div>
+          <div>Email</div>
+          <div>Статус</div>
+          <div>Сумма</div>
+          <div>Создано</div>
+        </div>
+        <% lastOrders.forEach(o => { %>
+          <div class="t-row">
+            <div>ID <%= o.id %></div>
+            <div class="muted"><%= o.email %></div>
+            <div><span class="chip <%= o.status === 'paid' ? 'chip-ok' : 'chip-warn' %>"><%= o.status %></span></div>
+            <div class="muted"><%= toRub(o.total) %></div>
+            <div class="muted"><%= o.created_at.slice(0, 19).replace('T', ' ') %></div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

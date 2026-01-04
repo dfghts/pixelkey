@@ -1,0 +1,73 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<%- include('../partials/toast') %>
+
+<main class="main">
+  <section class="wrap section">
+    <div class="page-head">
+      <div>
+        <h1 class="h1">Товары</h1>
+        <div class="muted">Создавай новые карточки и они появятся в каталоге</div>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-primary" href="/admin/products/new">Новый товар</a>
+        <a class="btn btn-ghost" href="/admin">Дашборд</a>
+      </div>
+    </div>
+
+    <form class="filters mt16" method="get" action="/admin/products">
+      <div class="field">
+        <label>Поиск</label>
+        <input name="q" value="<%= q %>" placeholder="Название или slug">
+      </div>
+      <div class="field field-btn">
+        <label>&nbsp;</label>
+        <button class="btn btn-ghost" type="submit">Найти</button>
+      </div>
+    </form>
+
+    <div class="panel mt16">
+      <div class="table">
+        <div class="t-head">
+          <div>ID</div>
+          <div>Название</div>
+          <div>Цены</div>
+          <div>Популярность</div>
+          <div>Обновлено</div>
+          <div></div>
+        </div>
+
+        <% products.forEach(p => { %>
+          <div class="t-row">
+            <div>ID <%= p.id %></div>
+            <div>
+              <div class="t-title"><%= p.title %></div>
+              <div class="muted small"><%= p.slug %></div>
+            </div>
+            <div class="muted small">
+              Key <%= toRub(p.price_key) %><br>
+              Gift <%= toRub(p.price_gift) %>
+            </div>
+            <div class="muted"><%= p.popularity %></div>
+            <div class="muted small"><%= p.updated_at.slice(0, 19).replace('T', ' ') %></div>
+            <div class="t-actions">
+              <a class="btn btn-ghost" href="/admin/products/<%= p.id %>/edit">Редактировать</a>
+              <form action="/admin/products/<%= p.id %>/delete" method="post" onsubmit="return confirm('Удалить?')">
+                <button class="btn btn-ghost" type="submit">Удалить</button>
+              </form>
+            </div>
+          </div>
+        <% }) %>
+
+        <% if (!products.length) { %>
+          <div class="empty">
+            <div class="empty-title">Нет товаров</div>
+            <div class="muted">Создай первый товар</div>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,72 @@
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-title">PixelKey</div>
+      <div class="muted">Тёмная геймерская витрина: гифт, ключ, пополнение Steam</div>
+      <div class="footer-badges">
+        <span class="chip">24/7 Поддержка</span>
+        <span class="chip">Быстрая оплата</span>
+        <span class="chip">Моментальная выдача</span>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Навигация</div>
+      <div class="footer-links">
+        <a href="/catalog">Каталог</a>
+        <a href="/topup">Пополнить Steam</a>
+        <a href="/support">FAQ и поддержка</a>
+        <a href="/account">Личный кабинет</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Информация</div>
+      <div class="footer-links">
+        <a href="/support">Контакты</a>
+        <a href="/support">Политика конфиденциальности</a>
+        <a href="/support">FAQ</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <div class="muted">© <%= new Date().getFullYear() %> PixelKey</div>
+    <div class="muted">Цифровые товары для Steam</div>
+  </div>
+</footer>
+
+<% if (!(user && (user.is_admin || user.is_support))) { %>
+  <div class="chat-fab" data-chat-auth="<%= user ? '1' : '0' %>">
+    <button class="chat-fab-btn" type="button" data-chat-open>Напиши нам, мы онлайн!</button>
+  </div>
+
+  <div class="chat-pop" data-chat-pop hidden>
+    <div class="chat-win">
+      <div class="chat-top">
+        <button class="chat-close" type="button" data-chat-close>×</button>
+        <div>
+          <div class="chat-title">Напишите ваше сообщение</div>
+          <div class="chat-sub">Операторы онлайн!</div>
+        </div>
+      </div>
+
+      <div class="chat-body" data-chat-body></div>
+
+      <div class="chat-quick" data-chat-quick>
+        <button type="button" class="chat-quick-btn" data-chat-quick-text="Здравствуйте">Здравствуйте</button>
+        <button type="button" class="chat-quick-btn" data-chat-quick-text="Мне нужна помощь">Мне нужна помощь</button>
+        <button type="button" class="chat-quick-btn" data-chat-quick-text="У меня вопрос">У меня вопрос</button>
+      </div>
+
+      <form class="chat-input" data-chat-form>
+        <input type="file" accept="image/*" hidden data-chat-file>
+        <button class="chat-attach" type="button" data-chat-attach>📎</button>
+        <input class="chat-text" data-chat-input placeholder="Введите сообщение" autocomplete="off">
+        <button class="chat-send" type="submit">➤</button>
+      </form>
+    </div>
+  </div>
+<% } %>
+
+<script src="/app.js"></script>
+</div>
+</body>
+</html>

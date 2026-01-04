@@ -1,0 +1,61 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<%- include('../partials/toast') %>
+
+<main class="main">
+  <section class="wrap section">
+    <div class="page-head">
+      <div>
+        <h1 class="h1">Пользователи</h1>
+        <div class="muted">Просмотр аккаунтов и заказов</div>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-ghost" href="/admin">Назад</a>
+      </div>
+    </div>
+
+    <div class="panel mt16">
+      <form class="search" method="get" action="/admin/users">
+        <input class="input" name="q" value="<%= q || '' %>" placeholder="Поиск по email или нику">
+        <button class="btn btn-primary" type="submit">Найти</button>
+      </form>
+      <div class="sep"></div>
+
+      <div class="table">
+        <div class="t-head">
+          <div>ID</div>
+          <div>Email</div>
+          <div>Ник</div>
+          <div>Роль</div>
+          <div>Создан</div>
+        </div>
+        <% users.forEach(u => { %>
+          <div class="t-row">
+            <div><a class="link" href="/admin/users/<%= u.id %>"><%= u.id %></a></div>
+            <div class="muted"><%= u.email %></div>
+            <div class="muted"><%= u.username %></div>
+            <div>
+              <% if (u.is_admin) { %>
+                <span class="chip chip-ok">Admin</span>
+              <% } else if (u.is_support) { %>
+                <span class="chip">Support</span>
+              <% } else { %>
+                <span class="chip">User</span>
+              <% } %>
+            </div>
+            <div class="muted"><%= String(u.created_at || '').slice(0, 19).replace('T', ' ') %></div>
+          </div>
+        <% }) %>
+      </div>
+
+      <% if (!users.length) { %>
+        <div class="empty">
+          <div class="empty-title">Ничего не найдено</div>
+          <div class="muted">Попробуйте другой запрос</div>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

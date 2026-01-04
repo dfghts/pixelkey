@@ -1,0 +1,30 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<%- include('../partials/toast') %>
+
+<main class="main">
+  <section class="wrap section">
+    <div class="auth">
+      <div class="panel auth-panel">
+        <div class="panel-title">Вход</div>
+        <form class="stack" action="/login" method="post">
+          <input type="hidden" name="next" value="<%= next %>">
+          <div class="field">
+            <label>Email</label>
+            <input name="email" type="email" required placeholder="you@mail.com">
+          </div>
+          <div class="field">
+            <label>Пароль</label>
+            <input name="password" type="password" required placeholder="••••">
+          </div>
+          <button class="btn btn-primary btn-block btn-xl" type="submit">Войти</button>
+          <div class="muted small">Нет аккаунта? <a class="link" href="/register">Регистрация</a></div>
+        </form>
+
+        <div class="sep"></div>
+              </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

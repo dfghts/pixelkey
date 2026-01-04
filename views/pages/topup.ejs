@@ -1,0 +1,134 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<%- include('../partials/toast') %>
+
+<main class="main">
+  <section class="wrap section">
+    <div class="page-head">
+      <div>
+        <h1 class="h1">Пополнить баланс Steam</h1>
+        <div class="muted">Быстрый процесс: сумма → способ оплаты → логин → готово</div>
+      </div>
+    </div>
+
+    <div class="topup">
+      <div class="panel">
+        <div class="panel-title">Форма пополнения</div>
+
+        <% if (!user) { %>
+          <div class="notice">
+            <div class="notice-ic">🔒</div>
+            <div>
+              <div class="notice-title">Для оплаты нужен аккаунт</div>
+              <div class="muted small">Зарегистрируйся или войди, чтобы продолжить</div>
+              <div class="mt12">
+                <a class="btn btn-primary" href="/login?next=<%= encodeURIComponent('/topup') %>">Войти</a>
+                <a class="btn btn-ghost" href="/register">Регистрация</a>
+              </div>
+            </div>
+          </div>
+        <% } %>
+
+        <form action="/topup/create" method="post" class="stack" data-topup-form>
+          <div class="amounts">
+            <button class="amt active" type="button" data-amt="100">100 ₽</button>
+            <button class="amt" type="button" data-amt="200">200 ₽</button>
+            <button class="amt" type="button" data-amt="500">500 ₽</button>
+            <button class="amt" type="button" data-amt="1000">1000 ₽</button>
+            <div class="field amt-custom">
+              <label>Своя сумма</label>
+              <input type="number" min="10" max="50000" value="100" data-amt-custom>
+            </div>
+          </div>
+
+          <input type="hidden" name="amount" value="100" data-amt-hidden>
+
+          <div class="field">
+            <label>Steam логин</label>
+            <input name="steam_login" placeholder="Например: my_steam_login">
+          </div>
+
+          <div class="field">
+            <label>Платёжная система</label>
+            <div class="pay-methods">
+              <label class="pay">
+                <input type="radio" name="payment" value="card" checked>
+                <span class="pay-box">
+                  <span class="pay-ic">💳</span>
+                  <span class="pay-text">
+                    <span class="pay-name">Карта</span>
+                    <span class="muted small">Visa, MasterCard</span>
+                  </span>
+                </span>
+              </label>
+
+              <label class="pay">
+                <input type="radio" name="payment" value="sbp">
+                <span class="pay-box">
+                  <span class="pay-ic">⚡</span>
+                  <span class="pay-text">
+                    <span class="pay-name">СБП</span>
+                    <span class="muted small">быстрый перевод</span>
+                  </span>
+                </span>
+              </label>
+
+              <label class="pay">
+                <input type="radio" name="payment" value="crypto">
+                <span class="pay-box">
+                  <span class="pay-ic">🪙</span>
+                  <span class="pay-text">
+                    <span class="pay-name">Крипто</span>
+                    <span class="muted small">USDT, BTC, ETH</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-xl btn-block" type="submit">Оплатить <span class="ml8" data-topup-total>100 ₽</span></button>
+          <div class="muted small">После оплаты пополнение появится в личном кабинете</div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">FAQ</div>
+        <div class="faq-steps">
+          <div class="faq-step">
+            <div class="faq-ic">1</div>
+            <div>
+              <div class="faq-title">Выбери способ оплаты</div>
+              <div class="muted small">Карта, СБП или крипто</div>
+            </div>
+          </div>
+          <div class="faq-step">
+            <div class="faq-ic">2</div>
+            <div>
+              <div class="faq-title">Введи логин Steam</div>
+              <div class="muted small">Проверь написание, чтобы всё прошло без ошибок</div>
+            </div>
+          </div>
+          <div class="faq-step">
+            <div class="faq-ic">3</div>
+            <div>
+              <div class="faq-title">Укажи сумму</div>
+              <div class="muted small">Выбери одну из быстрых кнопок или введи свою</div>
+            </div>
+          </div>
+          <div class="faq-step">
+            <div class="faq-ic">4</div>
+            <div>
+              <div class="faq-title">Заверши пополнение</div>
+              <div class="muted small">После оплаты запись появится в личном кабинете</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sep"></div>
+        <div class="muted small">Если возникли вопросы — напиши в поддержку: /support</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

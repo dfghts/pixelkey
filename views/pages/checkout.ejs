@@ -1,0 +1,84 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<%- include('../partials/toast') %>
+
+<main class="main">
+  <section class="wrap section">
+    <div class="page-head">
+      <div>
+        <h1 class="h1">Оформление заказа</h1>
+        <div class="muted">Выбери способ оплаты и нажми продолжить</div>
+      </div>
+    </div>
+
+    <div class="checkout">
+      <div class="panel">
+        <div class="panel-title">Товары</div>
+        <div class="mini-list">
+          <% details.items.forEach(it => { %>
+            <div class="mini-row">
+              <div class="mini-left">
+                <img class="mini-img" src="<%= it.cover_path || '/assets/placeholder.jpg' %>" alt="">
+                <div>
+                  <div class="mini-title"><%= it.title %></div>
+                  <div class="muted small"><%= it.type === 'gift' ? 'Gift' : 'Ключ' %> · x<%= it.qty %></div>
+                </div>
+              </div>
+              <div class="price"><%= toRub(it.line) %></div>
+            </div>
+          <% }) %>
+        </div>
+        <div class="sep"></div>
+        <div class="total-row">
+          <div class="muted">Итого</div>
+          <div class="total"><%= toRub(details.total) %></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Оплата</div>
+        <form action="/checkout" method="post" class="stack">
+          <div class="pay-methods">
+            <label class="pay">
+              <input type="radio" name="payment" value="card" checked>
+              <span class="pay-box">
+                <span class="pay-ic">💳</span>
+                <span class="pay-text">
+                  <span class="pay-name">Карта</span>
+                  <span class="muted small">быстро и удобно</span>
+                </span>
+              </span>
+            </label>
+
+            <label class="pay">
+              <input type="radio" name="payment" value="sbp">
+              <span class="pay-box">
+                <span class="pay-ic">⚡</span>
+                <span class="pay-text">
+                  <span class="pay-name">СБП</span>
+                  <span class="muted small">моментальный перевод</span>
+                </span>
+              </span>
+            </label>
+
+            <label class="pay">
+              <input type="radio" name="payment" value="crypto">
+              <span class="pay-box">
+                <span class="pay-ic">🪙</span>
+                <span class="pay-text">
+                  <span class="pay-name">Крипто</span>
+                  <span class="muted small">USDT, BTC, ETH</span>
+                </span>
+              </span>
+            </label>
+          </div>
+
+          <button class="btn btn-primary btn-block btn-xl" type="submit">Перейти к оплате: <span class="ml8"><%= toRub(details.total) %></span></button>
+          <div class="muted small">После оплаты заказ появится в личном кабинете</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

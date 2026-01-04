@@ -1,0 +1,7 @@
+<% if (flash) { %>
+  <div class="toast toast-<%= flash.type %>" data-toast>
+    <div class="toast-dot"></div>
+    <div class="toast-text"><%= flash.text %></div>
+    <button class="toast-x" type="button" data-toast-close aria-label="Закрыть">✕</button>
+  </div>
+<% } %>

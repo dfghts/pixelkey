@@ -1,0 +1,37 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<%- include('../partials/toast') %>
+
+<main class="main">
+  <section class="wrap section">
+    <div class="page-head">
+      <div>
+        <h1 class="h1"><%= (user && user.is_admin) ? 'Чат' : 'Техподдержка' %></h1>
+        <div class="muted">Сообщения пользователей и ответы поддержки</div>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-ghost" href="<%= (user && user.is_admin) ? '/admin' : '/' %>">Назад</a>
+      </div>
+    </div>
+
+    <div class="admin-chat" data-admin-chat>
+      <div class="panel admin-chat-left">
+        <div class="panel-title">Диалоги</div>
+        <div class="admin-chat-threads" data-admin-threads></div>
+      </div>
+
+      <div class="panel admin-chat-right">
+        <div class="panel-title" data-admin-thread-title>Выберите диалог</div>
+        <div class="admin-chat-body" data-admin-body></div>
+        <form class="admin-chat-form" data-admin-form hidden>
+          <input type="file" accept="image/*" hidden data-admin-file>
+          <button class="admin-chat-attach" type="button" data-admin-attach>📎</button>
+          <input class="admin-chat-input" data-admin-input placeholder="Введите сообщение" autocomplete="off">
+          <button class="btn btn-primary admin-chat-send" type="submit">Отправить</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

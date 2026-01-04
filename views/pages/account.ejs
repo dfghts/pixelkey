@@ -1,0 +1,133 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<%- include('../partials/toast') %>
+
+<main class="main">
+  <section class="wrap section">
+    <div class="page-head">
+      <div>
+        <h1 class="h1">Личный кабинет</h1>
+        <div class="muted">Заказы, пополнения, статус оплаты</div>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-ghost" href="/catalog">Каталог</a>
+        <a class="btn btn-glow" href="/topup">Пополнить Steam</a>
+      </div>
+    </div>
+
+    <div class="account">
+      <div class="panel">
+        <div class="panel-title">Профиль</div>
+        <div class="kv">
+          <div class="kv-row"><div class="muted">Email</div><div class="muted"><%= user.email %></div></div>
+          <div class="kv-row"><div class="muted">Ник</div><div class="muted"><%= user.username %></div></div>
+          <div class="kv-row"><div class="muted">Роль</div><div class="chip"><%= user.is_admin ? 'Admin' : (user.is_support ? 'Support' : 'User') %></div></div>
+        </div>
+
+        <div class="sep"></div>
+        <div class="panel-title">Смена почты или пароля</div>
+        <form action="/account/update" method="post" class="form mt12">
+          <div class="form-row">
+            <div class="form-field">
+              <label class="label">Новый email</label>
+              <input class="input" name="new_email" placeholder="new@mail.com">
+            </div>
+            <div class="form-field">
+              <label class="label">Новый пароль</label>
+              <input class="input" name="new_password" type="password" placeholder="Минимум 4 символа">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label class="label">Текущий пароль</label>
+              <input class="input" name="current_password" type="password" required placeholder="Чтобы подтвердить изменения">
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Сохранить</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Заказы</div>
+
+        <% if (!orders.length) { %>
+          <div class="muted">Пока нет заказов</div>
+        <% } %>
+
+        <% orders.forEach(o => { %>
+          <div class="order">
+            <div class="order-head">
+              <div>
+                <div class="order-title">Заказ №<%= o.id %></div>
+                <div class="muted small"><%= o.created_at.slice(0, 19).replace('T', ' ') %></div>
+              </div>
+              <div class="order-right">
+                <span class="chip <%= o.status === 'paid' ? 'chip-ok' : 'chip-warn' %>"><%= o.status === 'paid' ? 'Оплачен' : 'Ожидает оплаты' %></span>
+                <div class="total"><%= toRub(o.total) %></div>
+              </div>
+            </div>
+
+            <div class="mini-list">
+              <% (byOrder.get(o.id) || []).forEach(it => { %>
+                <div class="mini-row">
+                  <div class="mini-left">
+                    <img class="mini-img" src="<%= it.cover_path || '/assets/placeholder.jpg' %>" alt="">
+                    <div>
+                      <div class="mini-title"><%= it.title %></div>
+                      <div class="muted small">
+                        <%= it.item_type === 'gift' ? 'Gift' : 'Ключ' %> · x<%= it.qty %>
+                        <% if (o.status === 'paid' && String(it.fulfillment_text || '').trim()) { %>
+                          <% if (it.item_type === 'gift') { %>
+                            · <span class="delivery-inline"><%= it.fulfillment_text %></span>
+                          <% } else if (Number(it.qty) === 1) { %>
+                            · <span class="delivery-inline"><%= String(it.fulfillment_text).split(String.fromCharCode(13)).join('').split(String.fromCharCode(10))[0] %></span>
+                          <% } %>
+                        <% } %>
+                      </div>
+                      <% if (o.status === 'paid' && it.item_type !== 'gift' && Number(it.qty) > 1 && String(it.fulfillment_text || '').trim()) { %>
+                        <div class="keybox"><%= it.fulfillment_text %></div>
+                      <% } %>
+                    </div>
+                  </div>
+                  <div class="muted"><%= toRub(it.unit_price * it.qty) %></div>
+                </div>
+              <% }) %>
+            </div>
+
+            <% if (o.status !== 'paid') { %>
+              <div class="order-actions">
+                <a class="btn btn-primary" href="/pay/order/<%= o.id %>">Оплатить</a>
+              </div>
+            <% } %>
+          </div>
+        <% }) %>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Пополнения Steam</div>
+
+        <% if (!topups.length) { %>
+          <div class="muted">Пока нет пополнений</div>
+        <% } %>
+
+        <% topups.forEach(t => { %>
+          <div class="topup-row">
+            <div>
+              <div class="topup-title"><%= t.steam_login %></div>
+              <div class="muted small"><%= t.created_at.slice(0, 19).replace('T', ' ') %></div>
+            </div>
+            <div class="topup-right">
+              <span class="chip <%= t.status === 'paid' ? 'chip-ok' : 'chip-warn' %>"><%= t.status === 'paid' ? 'Оплачено' : 'Ожидает оплаты' %></span>
+              <div class="total"><%= toRub(t.amount) %></div>
+              <% if (t.status !== 'paid') { %>
+                <a class="btn btn-ghost" href="/pay/topup/<%= t.id %>">Оплатить</a>
+              <% } %>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

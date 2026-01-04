@@ -1,0 +1,107 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<%- include('../partials/toast') %>
+
+<main class="main">
+  <section class="wrap section">
+    <div class="page-head">
+      <div>
+        <h1 class="h1">Пользователь</h1>
+        <div class="muted"><%= u.username %> · <%= u.email %></div>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-ghost" href="/admin/users">Назад</a>
+      </div>
+    </div>
+
+    <div class="grid grid-2 mt16">
+      <div class="panel">
+        <div class="panel-title">Информация</div>
+        <div class="kv">
+          <div class="kv-row"><div class="muted">ID</div><div class="muted"><%= u.id %></div></div>
+          <div class="kv-row"><div class="muted">Email</div><div class="muted"><%= u.email %></div></div>
+          <div class="kv-row"><div class="muted">Ник</div><div class="muted"><%= u.username %></div></div>
+          <div class="kv-row"><div class="muted">Роль</div><div class="chip"><%= u.is_admin ? 'Admin' : (u.is_support ? 'Support' : 'User') %></div></div>
+          <div class="kv-row"><div class="muted">Создан</div><div class="muted"><%= u.created_at.slice(0, 19).replace('T', ' ') %></div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Техподдержка</div>
+        <div class="muted small">Выдаёт доступ к странице чата. Не даёт доступ к админке.</div>
+        <form action="/admin/users/<%= u.id %>/support" method="post" class="mt12">
+          <input type="hidden" name="is_support" value="<%= u.is_support ? '0' : '1' %>">
+          <button class="btn <%= u.is_support ? 'btn-ghost' : 'btn-primary' %>" type="submit"><%= u.is_support ? 'Убрать техподдержку' : 'Сделать техподдержкой' %></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="panel mt16">
+      <div class="panel-title">Заказы</div>
+
+      <% if (!orders.length) { %>
+        <div class="muted">Заказов нет</div>
+      <% } %>
+
+      <% orders.forEach(o => { %>
+        <div class="order">
+          <div class="order-head">
+            <div>
+              <div class="order-title">Заказ №<%= o.id %></div>
+              <div class="muted small"><%= o.created_at.slice(0, 19).replace('T', ' ') %></div>
+            </div>
+            <div class="order-right">
+              <span class="chip <%= o.status === 'paid' ? 'chip-ok' : 'chip-warn' %>"><%= o.status === 'paid' ? 'Оплачен' : 'Ожидает оплаты' %></span>
+              <div class="total"><%= toRub(o.total) %></div>
+            </div>
+          </div>
+
+          <% if (String(o.gift_account_link || '').trim()) { %>
+            <div class="muted small">Gift аккаунт: <%= o.gift_account_link %></div>
+          <% } %>
+
+          <div class="mini-list">
+            <% (byOrder.get(o.id) || []).forEach(it => { %>
+              <div class="mini-row">
+                <div class="mini-left">
+                  <img class="mini-img" src="<%= it.cover_path || '/assets/placeholder.jpg' %>" alt="">
+                  <div>
+                    <div class="mini-title"><%= it.title %></div>
+                    <div class="muted small"><%= it.item_type === 'gift' ? 'Gift' : 'Ключ' %> · x<%= it.qty %></div>
+                    <% if (o.status === 'paid' && String(it.fulfillment_text || '').trim()) { %>
+                      <div class="keybox"><%= it.fulfillment_text %></div>
+                    <% } %>
+                  </div>
+                </div>
+                <div class="muted"><%= toRub(it.unit_price * it.qty) %></div>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+
+    <div class="panel mt16">
+      <div class="panel-title">Пополнения Steam</div>
+
+      <% if (!topups || !topups.length) { %>
+        <div class="muted">Пока нет пополнений</div>
+      <% } %>
+
+      <% (topups || []).forEach(t => { %>
+        <div class="topup-row">
+          <div>
+            <div class="topup-title"><%= t.steam_login %></div>
+            <div class="muted small"><%= t.created_at.slice(0, 19).replace("T", " ") %></div>
+          </div>
+          <div class="topup-right">
+            <span class="chip <%= t.status === "paid" ? "chip-ok" : "chip-warn" %>"><%= t.status === "paid" ? "Оплачено" : "Ожидает оплаты" %></span>
+            <div class="total"><%= toRub(t.amount) %></div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,145 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<%- include('../partials/toast') %>
+
+<main class="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker">Ключи, гифт и пополнение Steam</div>
+        <h1 class="h1">Покупай игры быстро, красиво и без лишнего шума</h1>
+        <p class="lead">PixelKey — магазин цифровых товаров для Steam: ключи, gift и пополнение баланса.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-xl" href="/catalog">Купить игру</a>
+          <a class="btn btn-glow btn-xl" href="/topup">Пополнить Steam</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-big">Ключ или Gift</div>
+            <div class="muted">Выбирай формат покупки в карточке игры</div>
+          </div>
+          <div class="stat">
+            <div class="stat-big">Оплата в один клик</div>
+            <div class="muted">Быстрое подтверждение и чек в заказе</div>
+          </div>
+          <div class="stat">
+            <div class="stat-big">Поддержка 24/7</div>
+            <div class="muted">Поможем с заказом и пополнением</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="panel-title">Популярное сейчас</div>
+        <div class="popular-grid">
+          <% featured.slice(0, 9).forEach(p => { %>
+            <a class="pmini" href="/product/<%= p.slug %>">
+              <div class="pmini-cover">
+                <img src="<%= p.cover_path || '/assets/placeholder.jpg' %>" alt="<%= p.title %>">
+                <div class="pmini-shade"></div>
+              </div>
+              <div class="pmini-body">
+                <div class="pmini-name"><%= p.title %></div>
+                <div class="pmini-meta">
+                  <span class="chip chip-mini chip-ghost"><%= (p.genres || '').split(',')[0] %></span>
+                  <span class="price">от <%= toRub(p.price_key) %></span>
+                </div>
+              </div>
+            </a>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2 class="h2">Каталог игр</h2>
+      <a class="btn btn-ghost" href="/catalog">Смотреть все</a>
+    </div>
+    <div class="grid grid-4">
+      <% featured.forEach(p => { %>
+        <div class="card">
+          <a class="card-cover" href="/product/<%= p.slug %>">
+            <img src="<%= p.cover_path || '/assets/placeholder.jpg' %>" alt="<%= p.title %>">
+            <div class="card-shade"></div>
+            <div class="card-badges">
+              <span class="chip chip-mini">Gift <%= toRub(p.price_gift) %></span>
+              <span class="chip chip-mini">Key <%= toRub(p.price_key) %></span>
+            </div>
+          </a>
+          <div class="card-body">
+            <a class="card-title" href="/product/<%= p.slug %>"><%= p.title %></a>
+            <div class="muted small"><%= p.genres %></div>
+            <div class="card-actions">
+              <form action="/cart/add" method="post" class="inline">
+                <input type="hidden" name="product_id" value="<%= p.id %>">
+                <input type="hidden" name="type" value="key">
+                <button class="btn btn-ghost" type="submit">Купить ключ</button>
+              </form>
+              <form action="/cart/add" method="post" class="inline">
+                <input type="hidden" name="product_id" value="<%= p.id %>">
+                <input type="hidden" name="type" value="gift">
+                <button class="btn btn-primary" type="submit">Купить gift</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2 class="h2">Жанры</h2>
+      <div class="muted">Фильтры для быстрого выбора</div>
+    </div>
+    <div class="genre-row">
+      <% genres.slice(0, 18).forEach(g => { %>
+        <a class="genre" href="/catalog?genre=<%= encodeURIComponent(g) %>">
+          <span class="genre-ic">✦</span>
+          <span><%= g %></span>
+        </a>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-title">Как это работает</div>
+        <div class="step">
+          <div class="step-ic">1</div>
+          <div>
+            <div class="step-title">Выбираешь игру</div>
+            <div class="muted">Открываешь карточку, смотришь описание и требования</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-ic">2</div>
+          <div>
+            <div class="step-title">Выбираешь тип покупки</div>
+            <div class="muted">Ключ или gift — как тебе удобнее</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-ic">3</div>
+          <div>
+            <div class="step-title">Оплачиваешь заказ</div>
+            <div class="muted">Переходишь к оплате и подтверждаешь покупку</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card info-card-2">
+        <div class="info-title">Поддержка</div>
+        <div class="muted">Если что-то пошло не так — зайди в поддержку, там ответы и быстрые контакты.</div>
+        <div class="mt16">
+          <a class="btn btn-glow" href="/support">Открыть поддержку</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

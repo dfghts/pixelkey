@@ -1,0 +1,90 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<%- include('../partials/toast') %>
+
+<main class="main">
+  <section class="wrap section">
+    <div class="page-head">
+      <div>
+        <h1 class="h1">Steam каталог игр</h1>
+        <div class="muted">Поиск, фильтры и быстрый выбор ключа или gift</div>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-glow" href="/topup">Пополнить Steam</a>
+      </div>
+    </div>
+
+    <form class="filters" method="get" action="/catalog">
+      <div class="field">
+        <label>Название</label>
+        <input name="q" value="<%= q %>" placeholder="Cyber, Mafia, RPG...">
+      </div>
+      <div class="field">
+        <label>Жанр</label>
+        <select name="genre">
+          <option value="">Все</option>
+          <% genres.forEach(g => { %>
+            <option value="<%= g %>" <%= genre === g ? 'selected' : '' %>><%= g %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="field">
+        <label>Сортировка</label>
+        <select name="sort">
+          <option value="popular" <%= sort === 'popular' ? 'selected' : '' %>>По популярности</option>
+          <option value="new" <%= sort === 'new' ? 'selected' : '' %>>Сначала новые</option>
+          <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Цена: по возрастанию</option>
+          <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Цена: по убыванию</option>
+        </select>
+      </div>
+      <div class="field field-btn">
+        <label>&nbsp;</label>
+        <button class="btn btn-primary" type="submit">Применить</button>
+      </div>
+    </form>
+
+    <div class="grid grid-4 mt16" id="grid">
+      <% if (!products.length) { %>
+        <div class="empty">
+          <div class="empty-title">Ничего не найдено</div>
+          <div class="muted">Попробуй изменить фильтры</div>
+        </div>
+      <% } %>
+
+      <% products.forEach(p => { %>
+        <div class="card">
+          <a class="card-cover" href="/product/<%= p.slug %>">
+            <img src="<%= p.cover_path || '/assets/placeholder.jpg' %>" alt="<%= p.title %>">
+            <div class="card-shade"></div>
+            <div class="card-badges">
+              <span class="chip chip-mini">Gift <%= toRub(p.price_gift) %></span>
+              <span class="chip chip-mini">Key <%= toRub(p.price_key) %></span>
+            </div>
+          </a>
+          <div class="card-body">
+            <a class="card-title" href="/product/<%= p.slug %>"><%= p.title %></a>
+            <div class="muted small"><%= p.genres %></div>
+            <div class="card-actions">
+              <form action="/cart/add" method="post" class="inline">
+                <input type="hidden" name="product_id" value="<%= p.id %>">
+                <input type="hidden" name="type" value="key">
+                <button class="btn btn-ghost" type="submit">Ключ</button>
+              </form>
+              <form action="/cart/add" method="post" class="inline">
+                <input type="hidden" name="product_id" value="<%= p.id %>">
+                <input type="hidden" name="type" value="gift">
+                <button class="btn btn-primary" type="submit">Gift</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+
+    <div class="mt24 center">
+      <a class="btn btn-ghost" href="/catalog?<%= new URLSearchParams({ q, genre, sort }).toString() %>">Показать ещё</a>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

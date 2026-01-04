@@ -1,0 +1,41 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<%- include('../partials/toast') %>
+
+<main class="main">
+  <section class="wrap section">
+    <div class="pay-hero">
+      <div class="kicker">Оплата</div>
+      <h1 class="h1">Оплатить пополнение</h1>
+      <div class="muted">Логин: <%= topup.steam_login %> · Способ: <%= topup.payment_method === 'sbp' ? 'СБП' : (topup.payment_method === 'crypto' ? 'Крипто' : 'Карта') %></div>
+    </div>
+
+    <div class="checkout">
+      <div class="panel">
+        <div class="panel-title">Детали</div>
+        <div class="kv">
+          <div class="kv-row"><div class="muted">Сумма</div><div class="total"><%= toRub(topup.amount) %></div></div>
+          <div class="kv-row"><div class="muted">Статус</div><div class="chip"><%= topup.status %></div></div>
+          <div class="kv-row"><div class="muted">Создано</div><div class="muted"><%= topup.created_at.slice(0, 19).replace('T', ' ') %></div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Платёжный экран</div>
+        <div class="muted">Проверь сумму и подтверди оплату, чтобы завершить пополнение.</div>
+        <form action="/pay/topup/<%= topup.id %>" method="post" class="mt16">
+          <button class="btn btn-primary btn-block btn-xl" type="submit">Оплатить <span class="ml8"><%= toRub(topup.amount) %></span></button>
+        </form>
+        <div class="pay-note mt12">
+          <div class="pay-note-ic">⚡</div>
+          <div>
+            <div class="pay-note-title">Готово</div>
+            <div class="muted small">Запись появится в личном кабинете</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

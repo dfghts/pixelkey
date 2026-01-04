@@ -1,0 +1,90 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<%- include('../partials/toast') %>
+
+<main class="main">
+  <section class="wrap section">
+    <div class="page-head">
+      <div>
+        <h1 class="h1">Поддержка и FAQ</h1>
+        <div class="muted">Ответы на частые вопросы и быстрые контакты</div>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-glow" href="/catalog">Открыть каталог</a>
+      </div>
+    </div>
+
+    <div class="support">
+      <div class="panel">
+        <div class="panel-title">FAQ</div>
+
+        <div class="accordion" data-accordion>
+          <button class="acc" type="button" data-acc>
+            <span>Как купить игру?</span>
+            <span class="acc-x">+</span>
+          </button>
+          <div class="acc-body" data-acc-body>
+            <div class="text">Открой каталог, выбери игру, зайди в карточку и нажми купить ключ или купить gift. Затем перейди в корзину и оформи заказ.</div>
+          </div>
+
+          <button class="acc" type="button" data-acc>
+            <span>Где посмотреть заказы?</span>
+            <span class="acc-x">+</span>
+          </button>
+          <div class="acc-body" data-acc-body>
+            <div class="text">Все оплаченные и ожидающие оплаты заказы находятся в личном кабинете.</div>
+          </div>
+
+          <button class="acc" type="button" data-acc>
+            <span>Как проходит оплата?</span>
+            <span class="acc-x">+</span>
+          </button>
+          <div class="acc-body" data-acc-body>
+            <div class="text">После подтверждения оплаты заказ получает статус «Оплачен» и становится доступен в личном кабинете.</div>
+          </div>
+
+          <button class="acc" type="button" data-acc>
+            <span>Как работает пополнение Steam?</span>
+            <span class="acc-x">+</span>
+          </button>
+          <div class="acc-body" data-acc-body>
+            <div class="text">Выбираешь сумму, способ оплаты и вводишь логин Steam. После оплаты пополнение отобразится в личном кабинете.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Контакты</div>
+        <div class="kv">
+          <div class="kv-row"><div class="muted">Поддержка</div><div class="chip">24/7</div></div>
+          <div class="kv-row"><div class="muted">Email</div><div class="muted">support@pixelkey.local</div></div>
+          <div class="kv-row"><div class="muted">Telegram</div><div class="muted">@pixelkey_support</div></div>
+        </div>
+
+        <div class="sep"></div>
+
+        <div class="panel-title">Быстрое сообщение</div>
+        <form class="stack" action="/support/message" method="post">
+          <% if (!user) { %>
+            <div class="field">
+              <label>Email для ответа</label>
+              <input name="email" placeholder="you@example.com">
+            </div>
+          <% } %>
+          <div class="field">
+            <label>Тема</label>
+            <input name="subject" placeholder="Например: оплата, выдача, пополнение" required>
+          </div>
+          <div class="field">
+            <label>Сообщение</label>
+            <textarea name="message" rows="5" placeholder="Опиши проблему" required></textarea>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Отправить</button>
+          <div class="muted small">Ответим как можно быстрее. Поддержка работает 24/7.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>
